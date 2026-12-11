@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rawi — design and short-form content for small companies</title>
+<meta name="description" content="Rawi is a small design studio making posts, short videos and brand assets for small and mid-size companies. One flat monthly price, first drafts in 48 hours.">
+<meta name="theme-color" content="#F1EAE0">
+<meta property="og:title" content="Rawi — design and short-form content">
+<meta property="og:description" content="Posts, short videos and brand assets for small companies. One flat monthly price.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/rawi-avatar.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/instrument-serif-400.woff2') format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url('assets/fonts/instrument-serif-italic-400.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 700;font-display:swap;src:url('assets/fonts/inter-tight-var.woff2') format('woff2')}
+
+:root{
+  --ink:#14100E; --paper:#F1EAE0; --rust:#C0562F; --line:rgba(20,16,14,.16);
+  --muted:rgba(20,16,14,.62);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:'Inter Tight',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.02em}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.rule{height:1px;background:var(--line);border:0}
+
+/* header */
+header{padding:20px 0 0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:block;line-height:0}
+.logo img{width:88px;height:auto}
+nav{display:flex;gap:4px}
+nav a{
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+  padding:12px 10px;color:var(--muted)
+}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+
+/* hero */
+.hero{padding-top:56px;padding-bottom:44px}
+.hero h1{
+  font-family:'Instrument Serif',Georgia,serif;font-weight:400;
+  font-size:clamp(40px,11.4vw,84px); line-height:.98; letter-spacing:-.03em;
+  margin:18px 0 0;
+}
+.hero h1 em{font-style:italic;color:var(--rust)}
+.hero p.lede{margin-top:22px;font-size:clamp(17px,4.6vw,21px);line-height:1.5;max-width:33ch;color:rgba(20,16,14,.78)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  background:var(--ink);color:var(--paper);border-radius:999px;
+  padding:15px 24px;font-size:15px;font-weight:500;letter-spacing:.01em;
+  border:1px solid var(--ink);
+}
+.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(20,16,14,.28)}
+.btn svg{flex:none}
+
+/* sections */
+section{padding:52px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  border-top:1px solid var(--line);padding-top:16px;margin-bottom:30px}
+.sec-head h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(28px,7.4vw,44px);
+  letter-spacing:-.02em;line-height:1.02}
+.sec-head .num{font-size:11px;letter-spacing:.22em;color:var(--muted)}
+
+/* what we do */
+.does{display:grid;gap:26px}
+.does .item h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.does .item p{margin-top:6px;color:rgba(20,16,14,.72);max-width:44ch}
+.does .item .n{font-family:'Instrument Serif',Georgia,serif;font-size:15px;color:var(--rust);letter-spacing:.06em}
+
+/* work */
+.work-intro{color:rgba(20,16,14,.72);max-width:52ch;margin-bottom:34px}
+.set{border-top:1px solid var(--line);padding-top:20px;margin-top:34px}
+.set:first-of-type{margin-top:0}
+.set-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.set h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(24px,6.4vw,34px);letter-spacing:-.02em}
+.set .tag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);white-space:nowrap;
+  border:1px solid rgba(192,86,47,.4);border-radius:999px;padding:5px 10px}
+.set .meta{font-size:13px;letter-spacing:.04em;color:var(--muted);margin-top:6px}
+.set .dir{margin-top:14px;font-size:16px;color:rgba(20,16,14,.76);max-width:52ch}
+.strip{
+  display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;padding:18px 0 4px;scrollbar-width:none;
+}
+.strip::-webkit-scrollbar{display:none}
+.strip img{scroll-snap-align:start;border-radius:2px;flex:none;background:rgba(20,16,14,.05)}
+.strip.feed img{width:74vw;max-width:330px}
+.strip.tall img{width:46vw;max-width:200px}
+.strip .cap{display:none}
+details.caps{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+details.caps summary{cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  list-style:none;padding:6px 0}
+details.caps summary::-webkit-details-marker{display:none}
+details.caps summary::after{content:" +"}
+details[open].caps summary::after{content:" –"}
+details.caps p{margin-top:12px;font-size:15px;line-height:1.6;color:rgba(20,16,14,.8);max-width:52ch}
+details.caps p + p{margin-top:10px}
+
+/* package */
+.pack{background:var(--ink);color:var(--paper);border-radius:3px;padding:32px 26px}
+.pack .eyebrow{color:rgba(241,234,224,.6)}
+.price{display:flex;align-items:baseline;gap:10px;margin:14px 0 6px}
+.price .amt{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(52px,14vw,76px);line-height:1;letter-spacing:-.03em}
+.price .per{font-size:15px;color:rgba(241,234,224,.65)}
+.pack .line{height:1px;background:rgba(241,234,224,.2);margin:22px 0}
+.pack ul{list-style:none;display:grid;gap:12px}
+.pack li{display:flex;gap:12px;font-size:16px;line-height:1.45}
+.pack li b{font-weight:600}
+.pack li .tick{flex:none;width:18px;height:18px;margin-top:3px;opacity:.9}
+.pack .fine{margin-top:22px;font-size:14px;line-height:1.6;color:rgba(241,234,224,.62)}
+.pack .btn{background:var(--paper);color:var(--ink);border-color:var(--paper);margin-top:24px}
+
+/* contact */
+.contact{padding-bottom:64px}
+.contact h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(34px,9.4vw,64px);
+  line-height:1.0;letter-spacing:-.03em;max-width:20ch}
+.contact h2 em{font-style:italic;color:var(--rust)}
+.contact p{margin-top:18px;color:rgba(20,16,14,.72);max-width:44ch}
+.mail{margin-top:26px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  font-size:clamp(17px,4.6vw,22px);border-bottom:1px solid rgba(20,16,14,.3);padding-bottom:6px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;display:flex;flex-wrap:wrap;gap:8px;
+  justify-content:space-between;font-size:12px;letter-spacing:.04em;color:var(--muted)}
+
+@media (min-width:760px){
+  .logo img{width:104px}
+  .hero{padding-top:80px;padding-bottom:60px}
+  .does{grid-template-columns:repeat(3,1fr);gap:34px}
+  .strip.feed img{width:auto;max-width:none;flex:1 1 0;min-width:0}
+  .strip.tall img{width:auto;max-width:none;flex:0 0 30%}
+  .pack{padding:46px 44px}
+  section{padding:72px 0}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Rawi, home">
+      <img src="assets/rawi-wordmark.svg" alt="Rawi" width="88" height="55">
+    </a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#package">Price</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <p class="eyebrow">Design and short-form content studio</p>
+    <h1>Your company's feed, <em>handled.</em></h1>
+    <p class="lede">Rawi makes the posts, short videos and brand pieces a small company needs to look like it has a designer. One flat monthly price.</p>
+    <div class="cta-row">
+      <a class="btn" href="mailto:mohammed2205179@gmail.com?subject=Rawi%20%E2%80%94%20project%20enquiry">Start a project
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn ghost" href="#work">See the work</a>
+    </div>
+  </div>
+
+  <section class="wrap" id="what">
+    <div class="sec-head"><h2>What we do</h2><span class="num">01</span></div>
+    <div class="does">
+      <div class="item">
+        <span class="n">01</span>
+        <h3>Social posts</h3>
+        <p>Feed posts and stories, written and laid out. You get the file, the caption and the right size for each platform.</p>
+      </div>
+      <div class="item">
+        <span class="n">02</span>
+        <h3>Short video</h3>
+        <p>Reels, TikToks and Shorts edited from your own footage, with captions burned in and a cover that gets the tap.</p>
+      </div>
+      <div class="item">
+        <span class="n">03</span>
+        <h3>Brand pieces</h3>
+        <p>Logo, type, colour and a small template kit, so everything you post after this looks like it came from one place.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="work">
+    <div class="sec-head"><h2>Selected work</h2><span class="num">02</span></div>
+    <p class="work-intro">Concept work. The three brands below are invented, and the work is real: made the way a client job would be made, from direction to caption.</p>
+
+    <article class="set">
+      <div class="set-head">
+        <h3>Kestrel Coffee Roasters</h3>
+        <span class="tag">Concept</span>
+      </div>
+      <p class="meta">Coffee roaster · five pieces</p>
+      <p class="dir">Type-led and warm, one rust accent, no photography. Built to sell out a small weekly roast without shouting.</p>
+      <div class="strip feed">
+        <img src="assets/work/k1-480.webp" srcset="assets/work/k1-480.webp 480w, assets/work/k1-800.webp 800w" sizes="74vw" width="480" height="600" alt="Kestrel Coffee post: Roasted Tuesday, gone by Friday" loading="lazy" decoding="async">
+        <img src="assets/work/k2-480.webp" srcset="assets/work/k2-480.webp 480w, assets/work/k2-800.webp 800w" sizes="74vw" width="480" height="600" alt="Kestrel Coffee post: Ethiopia Guji product card" loading="lazy" decoding="async">
+        <img src="assets/work/k3-480.webp" srcset="assets/work/k3-480.webp 480w, assets/work/k3-800.webp 800w" sizes="74vw" width="480" height="600" alt="Kestrel Coffee post: grinder field notes" loading="lazy" decoding="async">
+      </div>
+      <div class="strip tall">
+        <img src="assets/work/k4-480.webp" srcset="assets/work/k4-480.webp 480w, assets/work/k4-800.webp 800w" sizes="46vw" width="480" height="853" alt="Kestrel Coffee story: new drop at 6 a.m." loading="lazy" decoding="async">
+        <img src="assets/work/k5-480.webp" srcset="assets/work/k5-480.webp 480w, assets/work/k5-800.webp 800w" sizes="46vw" width="480" height="853" alt="Kestrel Coffee reel cover: morning cupping" loading="lazy" decoding="async">
+      </div>
+      <details class="caps">
+        <summary>Captions</summary>
+        <p>Twelve kilos a week. When it's gone, it's gone. Ethiopia Guji is on the shelf Thursday at six, and it will not be there Friday.</p>
+        <p>Your grinder matters more than your machine. Burrs cut evenly, blades chop. If the shot runs sour and thin, look at the grind before you buy another basket.</p>
+      </details>
+    </article>
+
+    <article class="set">
+      <div class="set-head">
+        <h3>Forge Athletic Club</h3>
+        <span class="tag">Concept</span>
+      </div>
+      <p class="meta">Boutique gym · five pieces</p>
+      <p class="dir">Loud, high-contrast, built for a phone screen at arm's length. Numbers do the work: spots left, kilos lifted, minutes in.</p>
+      <div class="strip feed">
+        <img src="assets/work/f1-480.webp" srcset="assets/work/f1-480.webp 480w, assets/work/f1-800.webp 800w" sizes="74vw" width="480" height="600" alt="Forge Athletic post: strong is a habit" loading="lazy" decoding="async">
+        <img src="assets/work/f2-480.webp" srcset="assets/work/f2-480.webp 480w, assets/work/f2-800.webp 800w" sizes="74vw" width="480" height="600" alt="Forge Athletic post: 6 a.m. class schedule" loading="lazy" decoding="async">
+        <img src="assets/work/f3-480.webp" srcset="assets/work/f3-480.webp 480w, assets/work/f3-800.webp 800w" sizes="74vw" width="480" height="600" alt="Forge Athletic post: member quote" loading="lazy" decoding="async">
+      </div>
+      <div class="strip tall">
+        <img src="assets/work/f4-480.webp" srcset="assets/work/f4-480.webp 480w, assets/work/f4-800.webp 800w" sizes="46vw" width="480" height="853" alt="Forge Athletic story: first week free" loading="lazy" decoding="async">
+        <img src="assets/work/f5-480.webp" srcset="assets/work/f5-480.webp 480w, assets/work/f5-800.webp 800w" sizes="46vw" width="480" height="853" alt="Forge Athletic reel cover: three mistakes in your squat" loading="lazy" decoding="async">
+      </div>
+      <details class="caps">
+        <summary>Captions</summary>
+        <p>Six people a session. One coach. A plan written for you, not for the room. First week is free, no card and no contract.</p>
+        <p>Dana deadlifted 100 kg in April. Nobody clapped. Everybody nodded. That's the club.</p>
+      </details>
+    </article>
+
+    <article class="set">
+      <div class="set-head">
+        <h3>Sable &amp; Sun</h3>
+        <span class="tag">Concept</span>
+      </div>
+      <p class="meta">Skincare · five pieces</p>
+      <p class="dir">Quiet and precise. Soft shapes, long serif lines, and the ingredient list treated as the hero instead of the promise.</p>
+      <div class="strip feed">
+        <img src="assets/work/s1-480.webp" srcset="assets/work/s1-480.webp 480w, assets/work/s1-800.webp 800w" sizes="74vw" width="480" height="600" alt="Sable and Sun post: sun, salt, then this" loading="lazy" decoding="async">
+        <img src="assets/work/s2-480.webp" srcset="assets/work/s2-480.webp 480w, assets/work/s2-800.webp 800w" sizes="74vw" width="480" height="600" alt="Sable and Sun post: ingredients" loading="lazy" decoding="async">
+        <img src="assets/work/s3-480.webp" srcset="assets/work/s3-480.webp 480w, assets/work/s3-800.webp 800w" sizes="74vw" width="480" height="600" alt="Sable and Sun post: three step routine" loading="lazy" decoding="async">
+      </div>
+      <div class="strip tall">
+        <img src="assets/work/s4-480.webp" srcset="assets/work/s4-480.webp 480w, assets/work/s4-800.webp 800w" sizes="46vw" width="480" height="853" alt="Sable and Sun story: ask us about your barrier" loading="lazy" decoding="async">
+        <img src="assets/work/s5-480.webp" srcset="assets/work/s5-480.webp 480w, assets/work/s5-800.webp 800w" sizes="46vw" width="480" height="853" alt="Sable and Sun reel cover: the order you apply things in" loading="lazy" decoding="async">
+      </div>
+      <details class="caps">
+        <summary>Captions</summary>
+        <p>Sun, salt, chlorine, air conditioning. Then a barrier serum with niacinamide at 5%, zinc and squalane. Fragrance free, always.</p>
+        <p>Thin to thick, always. Cleanse, serum, seal, ninety seconds, and give each layer a moment to settle.</p>
+      </details>
+    </article>
+  </section>
+
+  <section class="wrap" id="package">
+    <div class="sec-head"><h2>The package</h2><span class="num">03</span></div>
+    <div class="pack">
+      <p class="eyebrow">One package, every month</p>
+      <div class="price"><span class="amt">$300</span><span class="per">per month</span></div>
+      <div class="line"></div>
+      <ul>
+        <li><svg class="tick" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9.5l4 4 8-9" stroke="#F1EAE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>12 posts a month</b>, feed and story, designed and captioned</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9.5l4 4 8-9" stroke="#F1EAE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>4 short videos a month</b>, edited from your footage with captions and a cover</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9.5l4 4 8-9" stroke="#F1EAE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Every file sized</b> for Instagram, TikTok and LinkedIn</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9.5l4 4 8-9" stroke="#F1EAE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>One round of changes</b> on every piece</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9.5l4 4 8-9" stroke="#F1EAE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>A shared folder</b> you can pull from any time</span></li>
+      </ul>
+      <p class="fine">First draft in 48 hours. A full month's batch inside five working days. No contract: stop before the next month starts and nothing more is charged.</p>
+      <a class="btn" href="mailto:mohammed2205179@gmail.com?subject=Rawi%20%E2%80%94%20project%20enquiry">Start a project</a>
+    </div>
+  </section>
+
+  <section class="wrap contact" id="contact">
+    <div class="sec-head"><h2>Contact</h2><span class="num">04</span></div>
+    <h2 style="border:0">Tell us what you <em>need.</em></h2>
+    <p>A sentence about your company is enough to start. If it is a fit, you will hear back the same day.</p>
+    <a class="mail" href="mailto:mohammed2205179@gmail.com?subject=Rawi%20%E2%80%94%20project%20enquiry">mohammed2205179@gmail.com</a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Rawi · design and short-form content</span>
+  <span>Work shown is concept work for invented brands.</span>
+</footer>
+
+</body>
+</html>
